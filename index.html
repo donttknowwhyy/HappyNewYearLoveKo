@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Choosing You — Welcome, 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:wght@500;600&family=Parisienne&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- Falling petals, hearts and sparkles -->
+<div id="sky" aria-hidden="true"></div>
+
+<!-- Opening surprise -->
+<div id="intro">
+  <p class="script">A little something for my favorite person...</p>
+  <div class="envelope" aria-hidden="true">
+    <div class="paper">♡</div><div class="pocket"></div><div class="flap"></div><div class="seal">♥</div>
+  </div>
+  <button id="open" class="btn">Open your little surprise ♡</button>
+</div>
+
+<main>
+  <header class="hero garden">
+    <h1>Hello, 2027, my love! ♡</h1>
+    <p>365 new days, 12 new months, and countless reasons to keep choosing you.</p>
+    <div class="year" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></div>
+    <p id="countdown"></p>
+    <a href="#letter" class="btn">Read my letter ♡</a>
+  </header>
+
+  <section id="letter">
+    <h2>My letter to you</h2>
+    <article class="letter">
+      <p>Dear My Love,</p>
+      <p>As the year ends I am so happy na naging part ko sng life mo. I have never been this happy and I also hope that I make you happy as much as you make me. In the coming year, I hope to strengthen what we have. I hope that no matter comes our way, we will conquer it like katniss and peeta, like bonnie and clyde, we'll fight side by side like tony and pepper, we'll dance to the sweet songs of your playlist, watch our movies and show. I want to spend this lifetime with you. I hope you will feel my love for you like how shakespeare wrote them. In every struggle we share, every hurt, sadness, happiness and everything in between, our love will always win. A choice to stay and love, forgive and learn, nurture and grow.</p>
+      <p>I hope in the next years to come, I get to spend it all with you.</p>
+      <p>I Love You, Always And Forever.</p>
+    </article>
+    <p>Press and hold the picture to save the letter (right-click on a computer).</p>
+    <img src="my-letter.jpg" alt="My letter to you" style="width:min(100%,360px);border-radius:12px">
+    <p><a class="btn" href="my-letter.jpg" download>Download my letter ♡</a></p>
+  </section>
+
+  <section id="flowers">
+    <h2>I picked these flowers just for you.</h2>
+    <p>Tap a flower.</p>
+    <div id="bouquet"></div>
+  </section>
+
+  <section id="wishes">
+    <h2>Our little wishes for 2027</h2>
+    <ul id="wishList"></ul>
+  </section>
+
+  <section class="final garden">
+    <h2>Still you, always you</h2>
+    <p class="script">New year, same favorite person.</p>
+    <p>If I could make one wish for 2027, it would be to have more days with you, more memories with you, and more opportunities to love you the way you deserve.</p>
+    <p>No matter how many pages this new year has, I hope you're in every chapter.</p>
+    <p>Here's to another year of us.</p>
+    <p class="script">I choose you, again and again. ♡</p>
+    <div class="heart" aria-hidden="true">♥</div>
+    <footer class="script">With all my love, always. ♡</footer>
+  </section>
+</main>
+
+<dialog id="popup">
+  <div id="popFlower"></div>
+  <h3 id="popName"></h3>
+  <p id="popText" class="script"></p>
+  <form method="dialog"><button class="btn">Keep it ♡</button></form>
+</dialog>
+
+<button id="music" class="btn" hidden>♫ Play music</button>
+<script src="script.js"></script>
+</body>
+</html>

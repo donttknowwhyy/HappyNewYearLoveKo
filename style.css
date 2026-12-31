@@ -1,0 +1,85 @@
+:root{--pink:#FFD6E7;--blush:#F8BBD0;--baby:#FFE4EC;--lav:#E6D5F7;--cream:#FFF9F5;--rose:#EFA6BC;--sage:#9CB59A;--ink:#6b3550}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:500 1.05rem/1.7 Quicksand,system-ui,sans-serif;color:var(--ink);background:var(--cream);text-align:center;overflow-x:hidden}
+body.locked{height:100vh;overflow:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.6rem,8vw,5.5rem)}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1rem}
+.script{font-family:Parisienne,cursive;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.4}
+
+.btn{display:inline-block;font:600 1rem Quicksand,sans-serif;color:var(--ink);background:var(--blush);border:2px solid #fff;border-radius:40px;padding:.8rem 1.6rem;cursor:pointer;text-decoration:none;box-shadow:0 0 18px var(--rose);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 32px var(--rose)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Opening envelope */
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5rem;padding:1rem;background:radial-gradient(circle at 50% 30%,var(--cream),var(--pink) 55%,var(--lav));transition:opacity 1s,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+.envelope{position:relative;width:260px;height:165px;background:var(--rose);border-radius:8px;perspective:600px}
+.envelope>div{position:absolute}
+.paper{inset:12px 16px;background:var(--cream);font-size:3rem;z-index:1;transition:transform 1s .5s}
+.pocket{inset:0;z-index:2;background:var(--blush);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.flap{inset:0 0 auto;height:100px;z-index:3;background:#f4b0c8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s}
+.seal{left:calc(50% - 25px);top:70px;width:50px;height:50px;line-height:50px;border-radius:50%;background:#d9728f;color:#fff;font-size:1.5rem;z-index:4;transition:opacity .3s}
+.opening .flap{transform:rotateX(180deg);z-index:0}
+.opening .seal{opacity:0}
+.opening .paper{transform:translateY(-95px)}
+
+/* Sections and gardens */
+section,.hero{position:relative;padding:5rem 1.2rem}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding-bottom:11rem;background:linear-gradient(var(--lav),var(--pink) 60%,var(--baby))}
+.garden{overflow:hidden}
+.garden>*:not(.flora){position:relative;z-index:1}
+.flora{position:absolute;pointer-events:none;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+.flora svg,.card svg,#popFlower svg,.deco svg{width:100%;display:block;overflow:visible}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+
+.year{display:flex;gap:.5rem}
+.year span{width:3.4rem;padding:.3rem 0;font:600 2.6rem 'Cormorant Garamond',serif;background:var(--cream);border-top:12px solid var(--rose);border-radius:8px;box-shadow:0 6px 0 var(--blush);animation:flip 1s both}
+.year span:nth-child(2){animation-delay:.2s}.year span:nth-child(3){animation-delay:.4s}.year span:nth-child(4){animation-delay:.6s}
+.opened .year span{animation-name:flipIn}
+@keyframes flipIn{from{transform:rotateX(90deg)}}
+
+/* Letter */
+#letter{background:var(--baby)}
+.letter{position:relative;max-width:700px;margin:2rem auto;padding:3.5rem clamp(1.3rem,6vw,4rem);background:var(--cream);border:2px solid var(--blush);outline:8px solid var(--cream);text-align:left;font:500 clamp(1.3rem,3.2vw,1.55rem)/1.6 Caveat,cursive;box-shadow:0 18px 45px #c9708d40;rotate:-.6deg}
+.letter p{margin-bottom:1rem;opacity:0;translate:0 14px;transition:opacity 1.2s,translate 1.2s}
+.letter p.show{opacity:1;translate:none}
+.deco{position:absolute;width:90px}
+
+/* Flowers to pick */
+#bouquet,#wishList{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;max-width:900px;margin:2rem auto 0;list-style:none}
+.card{width:150px;background:none;border:0;cursor:pointer;color:inherit;font:600 1.3rem 'Cormorant Garamond',serif;transition:transform .3s}
+.card:hover{transform:translateY(-10px) rotate(3deg)}
+
+#wishes{background:linear-gradient(var(--cream),var(--lav))}
+#wishList li{flex:1 1 180px;max-width:210px;padding:1.6rem 1rem;background:var(--cream);border-radius:90px 90px 14px 14px;border:2px dashed var(--rose);transition:transform .3s}
+#wishList li:nth-child(even){background:var(--baby);rotate:2deg}
+#wishList li:hover{transform:translateY(-8px)}
+#wishList b{display:block;font-size:2.4rem;font-weight:400}
+
+.final{background:linear-gradient(var(--lav),var(--pink),var(--blush));padding-bottom:12rem}
+.final p{max-width:620px;margin:0 auto 1.2rem}
+.heart{font-size:5rem;color:#d9728f;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{15%,45%{transform:scale(1.15)}30%{transform:scale(1)}}
+
+dialog{margin:auto;width:min(90vw,360px);padding:1.8rem;border:6px solid var(--blush);border-radius:28px;background:var(--cream);color:var(--ink);text-align:center}
+dialog[open]{animation:pop .4s}
+dialog::backdrop{background:#6b355066}
+#popFlower{width:130px;margin:auto}
+#popText{margin:.6rem 0 1.2rem}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+
+/* Petals, hearts, sparkles */
+#sky{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.petal{position:absolute;top:-20px;width:14px;height:18px;background:var(--rose);border-radius:100% 0 100% 0;opacity:.7;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(90px,110vh) rotate(420deg)}}
+.spark{position:absolute;color:#fff;text-shadow:0 0 8px var(--rose);animation:twinkle 3s forwards}
+@keyframes twinkle{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
+.love{position:absolute;color:#d9728f;animation:rise 1.2s forwards}
+@keyframes rise{to{transform:translateY(-70px);opacity:0}}
+#music{position:fixed;right:1rem;bottom:1rem;z-index:7}
+
+@media(max-width:600px){.flora{scale:.7;transform-origin:bottom}.card{width:42%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#sky{display:none}.letter p{opacity:1;translate:none}}
+[hidden]{display:none!important}
